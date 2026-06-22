@@ -1,0 +1,12 @@
+services:
+  whatsapp-bot:
+    build: .
+    container_name: whatsapp-poll-bot
+    restart: always
+
+    environment:
+      - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+
+    volumes:
+      - ./auth:/app/.wwebjs_auth
+      - ./cache:/app/.wwebjs_cache
