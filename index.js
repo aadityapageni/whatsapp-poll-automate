@@ -1,3 +1,4 @@
+require("dotenv").config();
 const { Client, LocalAuth, Poll } = require("whatsapp-web.js");
 const qrcode = require("qrcode-terminal");
 const cron = require("node-cron");
@@ -33,11 +34,10 @@ client.on("ready", () => {
   console.log("Bot is ready!");
 
   // 🧠 Run Monday–Friday at 8 AM
-  cron.schedule("* * * * *", async () => {
+  cron.schedule("0 8 * * 1-5", async () => {
     console.log("Sending weekday poll...");
 
-    // 🔥 IMPORTANT: group id format must be correct
-    const groupId = "id@g.us";
+    const groupId = process.env.GROUP_ID;
 
     const poll = new Poll("Lunch", ["Yes", "No"], {
       allowMultipleAnswers: false,
