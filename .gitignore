@@ -4,3 +4,4 @@ auth/
 cache/
 .env
 node_modules/
+groups.txt

@@ -34,16 +34,22 @@ client.on("ready", () => {
   console.log("Bot is ready!");
 
   // 🧠 Run Monday–Friday at 8 AM
-  cron.schedule("0 8 * * 1-5", async () => {
+  cron.schedule("* * * * *", async () => {
     console.log("Sending weekday poll...");
 
     const groupId = process.env.GROUP_ID;
+
+    const DURATION_SEC = 2.5 * 3600;
 
     const poll = new Poll("Lunch", ["Yes", "No"], {
       allowMultipleAnswers: false,
     });
 
     await client.sendMessage(groupId, poll);
+
+    setTimeout(async () => {
+      await client.sendMessage(groupId, "The poll has closed.");
+    }, DURATION_SEC * 1000);
   });
 });
 
