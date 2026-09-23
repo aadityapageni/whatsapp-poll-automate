@@ -24,7 +24,6 @@ const client = new Client({
   },
 });
 
-// Show QR
 client.on("qr", (qr) => {
   qrcode.generate(qr, { small: true });
   console.log("Scan QR code");
@@ -32,25 +31,38 @@ client.on("qr", (qr) => {
 
 client.on("ready", () => {
   console.log("Bot is ready!");
+});
 
-  // 🧠 Run Monday–Friday at 8 AM
-  cron.schedule("* * * * *", async () => {
+// 🧠 Run Monday–Friday at 8 AM Kathmandu time (scheduled once globally)
+cron.schedule(
+  "0 8 * * 1-5",
+  async () => {
     console.log("Sending weekday poll...");
 
-    const groupId = process.env.GROUP_ID;
-
+    const groupId = "xxxxxxxxxxxxxxxxxxxxxxx";
     const DURATION_SEC = 2.5 * 3600;
 
-    const poll = new Poll("Lunch", ["Yes", "No"], {
-      allowMultipleAnswers: false,
-    });
+    try {
+      const poll = new Poll("भुजा", ["खान्छु", "खान्न"], {
+        allowMultipleAnswers: false,
+      });
 
-    await client.sendMessage(groupId, poll);
+      await client.sendMessage(groupId, poll);
 
-    setTimeout(async () => {
-      await client.sendMessage(groupId, "The poll has closed.");
-    }, DURATION_SEC * 1000);
-  });
-});
+      setTimeout(async () => {
+        await client.sendMessage(
+          groupId,
+          "The poll has closed. Call 9804574436 if you want to change your vote."
+        );
+      }, DURATION_SEC * 1000);
+    } catch (err) {
+      console.error("Failed to send scheduled poll:", err);
+    }
+  },
+  {
+    scheduled: true,
+    timezone: "Asia/Kathmandu",
+  }
+);
 
 client.initialize();
